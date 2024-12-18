@@ -1,0 +1,55 @@
+{
+  "name": "fencepost-cli",
+  "version": "0.9.0",
+  "description": "Fencepost CLI for sandboxed command execution with policy-aware monitoring",
+  "license": "MIT",
+  "author": "Fencepost Team",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/fencepost-cli"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "fencepost": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "nodemon --watch src --ext ts --exec ts-node src/index.ts",
+    "lint": "eslint . --ext .ts",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1",
+    "commander": "^12.1.0",
+    "dockerode": "^4.0.9",
+    "ora": "^8.2.0",
+    "ws": "^8.18.3",
+    "yaml": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^3.3.37",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.5.14",
+    "@typescript-eslint/eslint-plugin": "^8.18.1",
+    "@typescript-eslint/parser": "^8.18.1",
+    "eslint": "^8.57.1",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.9",
+    "prettier": "^3.4.2",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  }
+}
